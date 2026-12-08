@@ -9,7 +9,7 @@ Tienda en línea del restaurante **SAZÓN EXPRESS** y su panel de administració
 
 | Capa | Herramienta |
 |---|---|
-| Aplicación | Next.js 14 (App Router, JavaScript) |
+| Aplicación | Next.js 15 + React 19 (App Router, JavaScript) |
 | Base de datos, usuarios e imágenes | Supabase (PostgreSQL + Auth + Storage) |
 | Correos | Gmail (relay de Google Apps Script o SMTP) |
 | Asistente | Webhook de Make |
