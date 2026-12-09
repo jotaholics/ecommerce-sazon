@@ -184,17 +184,71 @@ a.categoria { color: inherit; text-decoration: none; }
 .asistente__form { display: flex; gap: 8px; padding: 10px; border-top: 1px solid var(--borde); }
 .asistente__form input { flex: 1; border: 1.5px solid var(--borde); border-radius: 999px; padding: 8px 14px; }
 
+/* Menú hamburguesa (solo móvil) */
+.hamburguesa { display: none; flex-direction: column; justify-content: center; gap: 5px; width: 42px; height: 42px; padding: 9px; border: 0; border-radius: 10px; background: rgba(255,255,255,.08); }
+.hamburguesa span { display: block; height: 2.5px; border-radius: 2px; background: #fff; transition: transform .25s, opacity .2s; }
+.hamburguesa[aria-expanded="true"] span:nth-child(1) { transform: translateY(7.5px) rotate(45deg); }
+.hamburguesa[aria-expanded="true"] span:nth-child(2) { opacity: 0; }
+.hamburguesa[aria-expanded="true"] span:nth-child(3) { transform: translateY(-7.5px) rotate(-45deg); }
+.menu__solo-movil { display: none; }
+.menu__fondo { display: none; }
+
+/* WhatsApp flotante */
+.whatsapp-boton { position: fixed; right: 20px; bottom: 92px; z-index: 44; width: 58px; height: 58px; border-radius: 50%; display: grid; place-items: center; background: #25D366; color: #fff; box-shadow: 0 10px 30px rgba(0,0,0,.25); transition: transform .2s; }
+.whatsapp-boton:hover { transform: scale(1.07); }
+
 @media (max-width: 860px) {
-  .menu { display: none; }
+  .encabezado__fila { gap: 12px; height: 62px; }
+  .hamburguesa { display: flex; }
+  .marca { font-size: 1.05rem; }
+  .menu { position: fixed; top: 62px; left: 0; right: 0; z-index: 41; flex-direction: column; gap: 0; margin: 0; background: var(--secundario); padding: 6px 16px 18px; box-shadow: 0 16px 30px rgba(0,0,0,.25); transform: translateY(-8px); opacity: 0; visibility: hidden; transition: opacity .2s, transform .2s, visibility .2s; }
+  .menu.abierto { transform: none; opacity: 1; visibility: visible; }
+  .menu a { padding: 14px 4px; font-size: 1.05rem; border-bottom: 1px solid rgba(255,255,255,.1); }
+  .menu a:last-child { border-bottom: 0; }
+  .menu__solo-movil { display: block; }
+  .menu__fondo { display: block; position: fixed; inset: 62px 0 0; z-index: 39; background: rgba(0,0,0,.4); }
   .boton-carrito { margin-left: auto; }
-  .nosotros { grid-template-columns: 1fr; }
+  .seccion { padding: 40px 0; }
+  .nosotros { grid-template-columns: 1fr; gap: 24px; }
+  .nosotros__img { min-height: 200px; font-size: 4.5rem; }
   .rejilla { grid-template-columns: 1fr; }
   .asistente-boton__texto { display: none; }
   .barra-carrito { left: 16px; transform: none; right: 84px; justify-content: space-between; }
+  .carrusel__flecha { display: none; }
+  .carrusel__contenido { padding-right: 16px; }
+  .grupo__cabecera { flex-wrap: wrap; }
+  .whatsapp-boton { right: 16px; bottom: 84px; width: 54px; height: 54px; }
+  .asistente-boton { right: 16px; bottom: 16px; }
+  .barra-carrito { bottom: 16px; }
+  .toast { top: 74px; }
 }
-@media (max-width: 480px) {
+@media (max-width: 560px) {
   .boton-carrito__texto { display: none; }
-  .buscador { min-width: 0; width: 100%; }
+  .boton-carrito { padding: 10px 14px; }
+  .buscador { min-width: 0; width: 100%; margin-bottom: 16px; }
+  .platos__cabecera { flex-direction: column; align-items: stretch; }
+  .chips { flex-wrap: nowrap; overflow-x: auto; margin: 0 -16px 22px; padding: 0 16px 4px; scrollbar-width: none; }
+  .chip { flex: none; }
+  .categorias { grid-template-columns: repeat(2, 1fr); gap: 12px; }
+  .categoria__img { height: 90px; font-size: 2.6rem; }
+  .categoria__nombre { font-size: 1rem; padding: 0 12px; }
+  .categoria__desc { font-size: .8rem; padding: 0 12px; }
+  .platos { grid-template-columns: repeat(2, 1fr); gap: 12px; }
+  .plato__img { height: 110px; font-size: 2.6rem; }
+  .plato__cuerpo { padding: 10px 10px 12px; }
+  .plato__cuerpo h4 { font-size: .95rem; }
+  .plato__cuerpo p { font-size: .8rem; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+  .plato__pie { flex-wrap: wrap; gap: 8px; }
+  .plato__pie .boton, .plato__pie .contador { width: 100%; justify-content: space-between; }
+  .precio { font-size: 1rem; }
+  .etiqueta { font-size: .68rem; padding: 3px 8px; top: 8px; left: 8px; }
+  .grupo__titulo { font-size: 1.2rem; }
+  .opciones { flex-direction: column; }
+  .panel__cuerpo, .panel__pie { padding-left: 16px; padding-right: 16px; }
+}
+@media (max-width: 340px) {
+  .platos { grid-template-columns: 1fr; }
+  .marca__texto { font-size: .95rem; }
 }
 
 /* ===================== MANAGER ===================== */

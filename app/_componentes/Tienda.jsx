@@ -6,6 +6,7 @@ import Carrusel from './Carrusel';
 import Pie from './Pie';
 import Carrito from './Carrito';
 import Asistente from './Asistente';
+import BotonWhatsapp from './BotonWhatsapp';
 import { soles, EMOJI_CATEGORIA, slug } from '@/lib/formato';
 
 const CLAVE_CARRITO = 'sazon-carrito-v1';
@@ -188,6 +189,7 @@ export default function Tienda({ modo = 'inicio', categoriaInicial = '', textos,
 
       <Carrito abierto={abierto} onCerrar={() => setAbierto(false)} items={items} subtotal={subtotal}
         onCambiar={cambiar} onVaciar={() => setCarrito({})} negocio={negocio} textos={textos} />
+      <BotonWhatsapp numero={negocio.whatsapp} />
       <Asistente textos={textos} activo={negocio.asistente_activo} />
     </>
   );

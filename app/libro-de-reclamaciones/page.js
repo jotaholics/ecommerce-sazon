@@ -1,4 +1,5 @@
 import Encabezado from '../_componentes/Encabezado';
+import BotonWhatsapp from '../_componentes/BotonWhatsapp';
 import Pie from '../_componentes/Pie';
 import FormReclamo from './FormReclamo';
 import { cargarTextos, estiloColores } from '@/lib/datosTienda';
@@ -32,6 +33,7 @@ export default async function LibroReclamaciones() {
         </div>
       </main>
       <Pie textos={textos} negocio={negocio} />
+      <BotonWhatsapp numero={negocio.whatsapp} />
     </div>
   );
 }
