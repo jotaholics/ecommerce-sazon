@@ -53,13 +53,14 @@ export default function Asistente({ textos = {}, activo }) {
         <div className="asistente" role="dialog" aria-label={textos.asistente_titulo || 'Asistente'}>
           <div className="asistente__cabecera">
             <b>{textos.asistente_titulo || 'Asistente'}</b>
-            <small>Asesoría sobre nuestros platos</small>
+            <small>Consultas sobre nuestros platos: ingredientes, alérgenos y tiempos</small>
           </div>
           <div className="asistente__mensajes">
             {mensajes.map((m, i) => <div key={i} className={`burbuja ${m.de}`}>{m.texto}</div>)}
             {cargando && <div className="burbuja bot escribiendo">Escribiendo…</div>}
             <div ref={fin} />
           </div>
+          <p className="asistente__nota">Para pedir, agrega los platos desde la carta con el botón «Agregar».</p>
           <form className="asistente__form" onSubmit={enviar}>
             <input value={texto} onChange={(e) => setTexto(e.target.value)} placeholder="Escribe tu pregunta…" maxLength={500} aria-label="Mensaje" />
             <button className="boton boton--chico" disabled={cargando || !texto.trim()}>Enviar</button>
