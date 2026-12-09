@@ -71,24 +71,36 @@ export default function Asistente({ textos = {}, activo }) {
   );
 }
 
-/** Muestra el Markdown básico que devuelve Make (**negrita** y viñetas) sin usar HTML. */
-function negritas(linea) {
-  return linea.split(/\*\*(.+?)\*\*/g).map((parte, i) => (i % 2 ? <b key={i}>{parte}</b> : parte));
+/**
+ * Muestra el Markdown básico que devuelve Make de forma limpia:
+ * **negrita**, viñetas (* - •), listas numeradas y precios "S/ 00" resaltados. Sin usar HTML.
+ */
+function enLinea(linea) {
+  const limpia = linea.replace(/(^|\s)[*_](\S[^*_]*\S|\S)[*_](?=\s|[.,;:!?)]|$)/g, '$1$2'); // *cursiva* → texto
+  return limpia.split(/\*\*(.+?)\*\*/g).flatMap((parte, i) => {
+    if (i % 2) return [<b key={`b${i}`}>{parte.replace(/\*/g, '')}</b>];
+    return parte.replace(/\*{1,}/g, '').split(/(S\/\s?\d+(?:[.,]\d{1,2})?)/g)
+      .map((p, k) => (k % 2 ? <span key={`p${i}-${k}`} className="burbuja__precio">{p}</span> : p));
+  });
 }
 function TextoFormateado({ texto }) {
   const bloques = [];
   let lista = null;
-  String(texto || '').split('\n').forEach((linea, i) => {
-    const vineta = linea.match(/^\s*[*\-•]\s+(.*)$/);
+  String(texto || '').replace(/\r/g, '').split('\n').forEach((linea, i) => {
+    const vineta = linea.match(/^\s*(?:[*\-•]|\d+[.)])\s+(.*)$/);
+    const titulo = linea.match(/^\s*#{1,6}\s+(.*)$/);
     if (vineta) {
       if (!lista) { lista = []; bloques.push({ tipo: 'lista', items: lista, key: i }); }
       lista.push(vineta[1]);
-    } else {
-      lista = null;
-      if (linea.trim()) bloques.push({ tipo: 'parrafo', texto: linea, key: i });
+      return;
     }
+    lista = null;
+    if (titulo) bloques.push({ tipo: 'titulo', texto: titulo[1], key: i });
+    else if (linea.trim()) bloques.push({ tipo: 'parrafo', texto: linea.trim(), key: i });
   });
-  return bloques.map((b) => (b.tipo === 'lista'
-    ? <ul key={b.key}>{b.items.map((t, j) => <li key={j}>{negritas(t)}</li>)}</ul>
-    : <p key={b.key}>{negritas(b.texto)}</p>));
+  return bloques.map((b) => {
+    if (b.tipo === 'lista') return <ul key={b.key} className="burbuja__lista">{b.items.map((t, j) => <li key={j}>{enLinea(t)}</li>)}</ul>;
+    if (b.tipo === 'titulo') return <p key={b.key}><b>{b.texto.replace(/\*/g, '')}</b></p>;
+    return <p key={b.key}>{enLinea(b.texto)}</p>;
+  });
 }

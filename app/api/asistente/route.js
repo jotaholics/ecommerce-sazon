@@ -41,8 +41,15 @@ export async function POST(request) {
     let respuesta = texto;
     try {
       const j = JSON.parse(texto);
-      respuesta = j.respuesta || j.response || j.message || j.text || texto;
+      // Make puede devolver un texto JSON ("...") o un objeto { respuesta: "..." }
+      respuesta = typeof j === 'string' ? j : (j?.respuesta || j?.response || j?.message || j?.text || texto);
     } catch { /* texto plano */ }
+    respuesta = String(respuesta)
+      .replace(/^"([\s\S]*)"$/, '$1') // comillas sobrantes
+      .replace(/\\r\\n|\\n/g, '\n')   // saltos de línea escritos como \n
+      .replace(/\\"/g, '"')
+      .replace(/\r\n/g, '\n')
+      .trim();
     if (!respuesta || respuesta === 'Accepted') respuesta = 'No pude obtener una respuesta en este momento. Intenta nuevamente.';
     return NextResponse.json({ respuesta: String(respuesta).slice(0, 4000) });
   } catch (err) {
