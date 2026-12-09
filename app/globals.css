@@ -82,6 +82,11 @@ input, select, textarea { font: inherit; color: inherit; }
 .chip { border: 1.5px solid var(--borde); background: var(--superficie); border-radius: 999px; padding: 7px 16px; font-weight: 500; }
 .chip.activa { background: var(--secundario); color: #fff; border-color: var(--secundario); }
 .grupo { margin-bottom: 40px; }
+.grupo__cabecera { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; border-bottom: 2px solid var(--borde); margin-bottom: 18px; }
+.grupo__cabecera .grupo__titulo { border: 0; margin-bottom: 0; }
+.grupo__enlace { font-weight: 600; text-decoration: none; white-space: nowrap; }
+.centrado { text-align: center; margin-top: 8px; }
+a.categoria { color: inherit; text-decoration: none; }
 .grupo__titulo { font-size: 1.4rem; border-bottom: 2px solid var(--borde); padding-bottom: 8px; margin-bottom: 18px; }
 .platos { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 20px; }
 .plato { display: flex; flex-direction: column; background: var(--superficie); border: 1px solid var(--borde); border-radius: var(--radio); overflow: hidden; transition: box-shadow .2s, transform .2s; }

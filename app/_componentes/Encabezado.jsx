@@ -11,7 +11,7 @@ export default function Encabezado({ textos, cantidad = 0, onAbrirCarrito, mostr
           <span className="marca__texto">{marca}</span>
         </Link>
         <nav className="menu">
-          <Link href="/#categorias">Carta</Link>
+          <Link href="/carta">Carta</Link>
           <Link href="/#nosotros">Nosotros</Link>
           <Link href="/libro-de-reclamaciones">Libro de reclamaciones</Link>
         </nav>
