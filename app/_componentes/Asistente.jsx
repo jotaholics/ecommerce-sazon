@@ -56,7 +56,7 @@ export default function Asistente({ textos = {}, activo }) {
             <small>Consultas sobre nuestros platos: ingredientes, alérgenos y tiempos</small>
           </div>
           <div className="asistente__mensajes">
-            {mensajes.map((m, i) => <div key={i} className={`burbuja ${m.de}`}>{m.texto}</div>)}
+            {mensajes.map((m, i) => <div key={i} className={`burbuja ${m.de}`}>{m.de === 'bot' ? <TextoFormateado texto={m.texto} /> : m.texto}</div>)}
             {cargando && <div className="burbuja bot escribiendo">Escribiendo…</div>}
             <div ref={fin} />
           </div>
@@ -69,4 +69,26 @@ export default function Asistente({ textos = {}, activo }) {
       )}
     </>
   );
+}
+
+/** Muestra el Markdown básico que devuelve Make (**negrita** y viñetas) sin usar HTML. */
+function negritas(linea) {
+  return linea.split(/\*\*(.+?)\*\*/g).map((parte, i) => (i % 2 ? <b key={i}>{parte}</b> : parte));
+}
+function TextoFormateado({ texto }) {
+  const bloques = [];
+  let lista = null;
+  String(texto || '').split('\n').forEach((linea, i) => {
+    const vineta = linea.match(/^\s*[*\-•]\s+(.*)$/);
+    if (vineta) {
+      if (!lista) { lista = []; bloques.push({ tipo: 'lista', items: lista, key: i }); }
+      lista.push(vineta[1]);
+    } else {
+      lista = null;
+      if (linea.trim()) bloques.push({ tipo: 'parrafo', texto: linea, key: i });
+    }
+  });
+  return bloques.map((b) => (b.tipo === 'lista'
+    ? <ul key={b.key}>{b.items.map((t, j) => <li key={j}>{negritas(t)}</li>)}</ul>
+    : <p key={b.key}>{negritas(b.texto)}</p>));
 }
