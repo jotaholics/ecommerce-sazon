@@ -7,6 +7,7 @@ import Pie from './Pie';
 import Carrito from './Carrito';
 import Asistente from './Asistente';
 import BotonWhatsapp from './BotonWhatsapp';
+import VideoPreparacion from './VideoPreparacion';
 import { soles, EMOJI_CATEGORIA, slug } from '@/lib/formato';
 
 const CLAVE_CARRITO = 'sazon-carrito-v1';
@@ -111,7 +112,19 @@ export default function Tienda({ modo = 'inicio', categoriaInicial = '', textos,
               </div>
             </section>
 
-            <section id="categorias" className="seccion seccion--clara">
+            {textos.preparacion_video && (
+              <section id="preparacion" className="seccion seccion--oscura">
+                <div className="contenedor preparacion">
+                  <div>
+                    <h2 className="titulo-seccion">{textos.preparacion_titulo}</h2>
+                    <p className="preparacion__texto">{textos.preparacion_texto}</p>
+                  </div>
+                  <VideoPreparacion src={textos.preparacion_video} poster={textos.preparacion_portada} titulo={textos.preparacion_titulo} />
+                </div>
+              </section>
+            )}
+
+            <section id="categorias"className="seccion seccion--clara">
               <div className="contenedor">
                 <h2 className="titulo-seccion">{textos.categorias_titulo || 'Nuestra carta'}</h2>
                 {textos.categorias_subtitulo && <p className="subtitulo-seccion">{textos.categorias_subtitulo}</p>}

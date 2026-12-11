@@ -109,6 +109,14 @@ a.categoria { color: inherit; text-decoration: none; }
 .nosotros__img { min-height: 300px; border-radius: var(--radio); background: linear-gradient(135deg, var(--primario), var(--acento)); background-size: cover; background-position: center; display: grid; place-items: center; font-size: 6rem; }
 .nosotros__texto { font-size: 1.05rem; color: var(--texto-suave); white-space: pre-line; }
 
+/* Preparación (texto a la izquierda, video a la derecha) */
+.seccion--oscura { background: var(--secundario); color: #fff; }
+.preparacion { display: grid; grid-template-columns: 1fr 1.35fr; gap: 40px; align-items: center; }
+.preparacion .titulo-seccion { color: #fff; }
+.preparacion__texto { margin: 0; font-size: 1.05rem; line-height: 1.65; color: #e6dcd3; white-space: pre-line; }
+.preparacion__video { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border-radius: var(--radio); background: #000; box-shadow: 0 16px 40px rgba(0,0,0,.35); }
+@media (max-width: 860px) { .preparacion { grid-template-columns: 1fr; gap: 22px; } }
+
 /* Pie */
 .pie { background: var(--secundario); color: #d9cfc6; padding-top: 48px; }
 .pie a { color: #f1e9e1; }
